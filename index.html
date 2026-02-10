@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Someone Special</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            background-color: #fff0f3;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+            text-align: center;
+        }
+        .container {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 30px;
+            box-shadow: 0 15px 35px rgba(255, 75, 110, 0.2);
+            z-index: 1;
+            max-width: 400px;
+            width: 90%;
+        }
+        h1 { color: #ff4b6e; font-size: 26px; margin: 15px 0; }
+        p { color: #555; line-height: 1.6; font-size: 18px; }
+        .buttons { margin-top: 25px; display: flex; justify-content: center; gap: 15px; }
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            border-radius: 15px;
+            border: none;
+            cursor: pointer;
+            transition: 0.3s;
+            font-weight: bold;
+        }
+        #yesBtn { background-color: #ff4b6e; color: white; box-shadow: 0 4px 15px rgba(255, 75, 110, 0.3); }
+        #noBtn { background-color: #ddd; color: #333; position: absolute; }
+        
+        .profile-img {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 6px solid #ff4b6e;
+            margin-bottom: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="mainBox">
+        <img src="https://i.pinimg.com/736x/8a/8d/a3/8a8da36696700c59807530867809633c.jpg" alt="Our Memory" class="profile-img">
+        
+        <h1 id="question">ไอ้แว่นเป็นแฟนกับพี่มั้ยย?</h1>
+        <p>พี่รู้ว่ามันอาจจะเร็วไปหน่อย<br>แต่พี่กลัวว่าเราจะไปตกหลุมรักคนอื่นก่อน<br>TT</p>
+        
+        <div class="buttons">
+            <button id="yesBtn" onclick="celebrate()">ตกลง</button>
+            <button id="noBtn" onmouseover="moveButton()">ไม่เป็น</button>
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            const x = Math.random() * (window.innerWidth - 120);
+            const y = Math.random() * (window.innerHeight - 50);
+            const btn = document.getElementById('noBtn');
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+        }
+
+        function celebrate() {
+            document.getElementById('mainBox').innerHTML = `
+                <div style="font-size: 60px; margin-bottom: 20px;">💖</div>
+                <h1>ดีมากไอ้แว่นน</h1>
+                <p>พี่จะดูแลเราเอง<br>บอกเน่ด้วยยย</p>
+                <div style="font-size: 50px; margin-top: 20px;">👩‍❤️‍👨</div>
+                <p style="font-size: 14px; color: #aaa; margin-top: 20px;">#OurFirstDay</p>
+            `;
+        }
+    </script>
+</body>
+</html>
